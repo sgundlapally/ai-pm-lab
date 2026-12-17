@@ -54,8 +54,7 @@ class Graph:
         signature = (source.type, rel, target.type)
         if signature not in ALLOWED:
             raise OntologyError(
-                f"A {source.type} cannot {rel.replace('_', ' ')} a {target.type}. "
-                "That relationship is not in the ontology."
+                f"The ontology does not allow {source.type} --{rel}--> {target.type}."
             )
         self.edges.append(Edge(src, rel, dst))
 
